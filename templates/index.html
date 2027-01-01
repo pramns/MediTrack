@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediTrack — Pengingat, Edukasi & Monitoring Obat</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container header-flex">
+        <div>
+          <h1>💊 MediTrack</h1>
+          <p>Sistem Pengingat, Edukasi & Monitoring Kepatuhan Minum Obat</p>
+        </div>
+        <div class="clock-box">
+          <span id="live-clock">00:00:00</span>
+          <button id="enable-notif-btn" class="btn-outline">
+            🔔 Aktifkan Notifikasi
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Ringkasan Monitoring -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Jadwal Harian</h3>
+          <p id="stat-total">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Sudah Diminum</h3>
+          <p id="stat-taken">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Tingkat Kepatuhan</h3>
+          <p id="stat-rate">0%</p>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <!-- Kolom Kiri: Form & Daftar Pengingat Obat -->
+        <section class="card">
+          <div class="card-header">
+            <h2>⏰ Pengingat & Jadwal Obat</h2>
+            <button id="reset-day-btn" class="btn-secondary">
+              Reset Hari Ini
+            </button>
+          </div>
+
+          <form id="med-form" class="med-form">
+            <input
+              type="text"
+              id="med-name"
+              placeholder="Nama Obat (mis. Paracetamol)"
+              required
+            />
+            <input
+              type="text"
+              id="med-dosage"
+              placeholder="Dosis (mis. 500 mg / 1 Tablet)"
+              required
+            />
+            <input type="time" id="med-time" required />
+            <select id="med-instruction">
+              <option value="Sesudah Makan">Sesudah Makan</option>
+              <option value="Sebelum Makan">Sebelum Makan</option>
+              <option value="Bersama Makanan">Bersama Makanan</option>
+              <option value="Sebelum Tidur">Sebelum Tidur</option>
+            </select>
+            <button type="submit" class="btn-primary">+ Tambah Jadwal</button>
+          </form>
+
+          <div id="medicine-list" class="medicine-list"></div>
+        </section>
+
+        <!-- Kolom Kanan: Monitoring Riwayat & Edukasi -->
+        <div class="right-column">
+          <!-- Monitoring Riwayat -->
+          <section class="card">
+            <h2>📊 Log Monitoring Konsumsi</h2>
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Obat</th>
+                  <th>Dosis</th>
+                  <th>Waktu Diminum</th>
+                </tr>
+              </thead>
+              <tbody id="log-list"></tbody>
+            </table>
+          </section>
+
+          <!-- Modul Edukasi -->
+          <section class="card education-card">
+            <h2>📚 Edukasi Penggunaan Obat</h2>
+            <div class="edu-item">
+              <h4>1. Prinsip 5 Benar Minum Obat</h4>
+              <p>
+                Pastikan
+                <strong
+                  >Benar Pasien, Benar Obat, Benar Dosis, Benar Cara
+                  Pemberian,</strong
+                >
+                dan <strong>Benar Waktu</strong> sebelum mengonsumsi obat.
+              </p>
+            </div>
+            <div class="edu-item">
+              <h4>2. Kepatuhan Antibiotik</h4>
+              <p>
+                Habiskan seluruh antibiotik sesuai resep dokter meskipun gejala
+                sudah membaik untuk mencegah resistensi bakteri.
+              </p>
+            </div>
+            <div class="edu-item">
+              <h4>3. Penyimpanan Obat yang Tepat</h4>
+              <p>
+                Simpan obat di tempat sejuk, kering, terhindar dari sinar
+                matahari langsung, dan jauh dari jangkauan anak-anak.
+              </p>
+            </div>
+            <div class="edu-item">
+              <h4>4. Interaksi Obat & Makanan</h4>
+              <p>
+                Hindari meminum obat bersamaan dengan kopi, teh, susu, atau
+                alkohol karena dapat menghambat penyerapan zat aktif obat.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Alert Pengingat -->
+    <div id="reminder-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>⏰ Waktunya Minum Obat!</h3>
+        <p id="reminder-text"></p>
+        <button id="close-modal-btn" class="btn-primary">Saya Mengerti</button>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
